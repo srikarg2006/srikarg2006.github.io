@@ -37,6 +37,22 @@
     <h2>Updates &amp; Progress Reports</h2>
     <!-- Add new updates at the top. Copy this block for each new entry. -->
     <div class="update">
+        <div class="date">November 23, 2026</div>
+        <h3>Midway Report Submitted</h3>
+        <p>
+            Done so far: a Python reference MoE forward pass (top-1 routing with capacity-based token dropping) that produces
+            test inputs and expected outputs, and a CUDA forward pass made of a router top-k kernel, row assignment/dropping,
+            dispatch gather, GELU, and combine, with the expert GEMMs done in cuBLAS. It is tested against the reference on small
+            configurations and on our target size (N = 4096, d<sub>model</sub> = 1024, d<sub>ff</sub> = 4096, E = 128, C = 1.25).
+        </p>
+        <p>
+            The multi-GPU DP and EP drivers are written but not yet tested, because we only got NCSA access on 11/23 and are
+            still waiting on the 128-GPU clusters (expected around 11/25). Next up: test DP/EP and implement tensor parallelism.
+            For the poster, we plan an interactive visual of token routing and load balance under different skew levels, along with
+            per-stage time breakdowns, the EP vs. TP crossover as skew changes, and scaling curves.
+        </p>
+    </div>
+    <div class="update">
         <div class="date">November 9, 2026</div>
         <h3>Project Proposal Submitted</h3>
         <p>Submitted our project proposal. Next up: the single-GPU forward pass (router, token dropping, dispatch, expert FFNs with cuBLAS).</p>
@@ -46,7 +62,7 @@
     <ul>
         <li><b>Nov 9&ndash;15:</b> Single-GPU forward pass and PyTorch reference</li>
         <li><b>Nov 16&ndash;22:</b> Expert parallelism and benchmarking</li>
-        <li><b>Nov 23:</b> Milestone report (DP and EP working)</li>
+        <li><b>Nov 23:</b> Milestone report (DP and EP implemented, but not yet tested due to NCSA access issues)</li>
         <li><b>Nov 23&ndash;29:</b> Tensor parallelism</li>
         <li><b>Nov 30&ndash;Dec 5:</b> EP vs. TP analysis, stretch goals</li>
         <li><b>Dec 6&ndash;10:</b> Final experiments and report</li>
