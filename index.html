@@ -37,6 +37,22 @@
     <h2>Updates &amp; Progress Reports</h2>
     <!-- Add new updates at the top. Copy this block for each new entry. -->
     <div class="update">
+        <div class="date">December 10, 2026</div>
+        <h3>Final Report Submitted</h3>
+        <p>
+            We implemented DP, EP, and TP and ran them on up to 4 NCSA Delta A100 GPUs (one node, NVLink) and up to 8 GHC
+            machines. Long queue times kept us from getting larger Delta allocations. With 32K tokens, our final version is
+            183&times; faster than our first GPU version: 84&times; from single-GPU optimizations (atomic dispatch, cuBLAS router,
+            batched GEMMs, coalesced dispatch) and 2.2&times; from using four GPUs.
+        </p>
+        <p>
+            Which strategy is best depends on the setting. On Delta, EP was fastest with 4K tokens (2.27&times; on four GPUs vs.
+            1.18&times; for DP), and DP caught up at 32K tokens (2.18&times; vs. 2.14&times; for EP). TP was never the fastest because
+            it communicates the most. On GHC's slow network, only DP was faster than a single GPU. We did not end up varying the
+            routing skew.
+        </p>
+    </div>
+    <div class="update">
         <div class="date">November 23, 2026</div>
         <h3>Midway Report Submitted</h3>
         <p>
